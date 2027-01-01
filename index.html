@@ -199,8 +199,8 @@ const val=id=>$(id).value.trim();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=+b.dataset.i,n=slides().length||1;
 if(a=='tab')tab=k;if(a=='next'||a=='prev'){i=(i+(a=='next'?1:n-1))%n;idle=0}if(a=='pin')pin=!pin;if(a=='nt')sleepTest=!sleepTest;
 if(a=='clean'){S.notes=S.notes.filter(n=>!n.done);S.rem=S.rem.filter(r=>!r.done)}
-if(a=='newkey')$('ck').value=newKey();
-if(a=='copy')navigator.clipboard?.writeText($('ck').value);
+if(a=='newkey'){$('ck').value=newKey();return}
+if(a=='copy'){navigator.clipboard?.writeText($('ck').value);return}
 if(a=='con'){CL={url:val('cu'),key:val('ck')};if(!/^https:\/\//.test(CL.url)||CL.key.length<16){alert('Bitte https-Adresse und einen Code mit mindestens 16 Zeichen eintragen.');return}try{localStorage.setItem('pandaCloud',JSON.stringify(CL))}catch(e){}last={};ready=false;status(false,'Verbinde …');pull();return}
 if(a=='send')S.msg=val('msg');if(a=='clr')S.msg='';
 if(a=='na'&&val('nt'))S.notes.unshift({t:val('nt')});if(a=='nc')S.notes[k].done=!S.notes[k].done;if(a=='nx')S.notes.splice(k,1);if(a=='pn')S.notes[k].pin=!S.notes[k].pin;
